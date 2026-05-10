@@ -1,22 +1,19 @@
 apiVersion: apps/v1
-
 kind: Deployment
 metadata:
   name: sb-deployment
 spec:
-  replicas: 2
+  replicas: 3
   selector:
     matchLabels:
-      app: sb-k8s
+      app: sb-docker
   template:
     metadata:
       labels:
-        app: sb-k8s
+        app: sb-docker
     spec:
       containers:
-        - name: sb-k8s-app
+        - name: sb-container
           image: madhav201994/sb-docker-k8s:latest
-          imagePullPolicy: Never
           ports:
             - containerPort: 8000
-
